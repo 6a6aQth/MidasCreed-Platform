@@ -10,7 +10,11 @@ import { revalidatePath } from "next/cache";
 export async function createProspect(formData: FormData) {
     const session = await auth();
     const assignedTo = session?.user?.assignedTo;
-    if (!assignedTo) throw new Error("Not authorized");
+
+    // Redirect to login if session is invalid (e.g. secret changed)
+    if (!assignedTo) {
+        redirect("/login");
+    }
 
     const name = formData.get("name") as string;
     const tier = formData.get("tier") as string;
