@@ -14,7 +14,11 @@ const XIcon = ({ className }: { className?: string }) => (
 export function Footer() {
   const pathname = usePathname()
 
-  if (pathname.startsWith("/dashboard") || pathname.startsWith("/login")) {
+  if (
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/preview")
+  ) {
     return null;
   }
 

@@ -29,7 +29,7 @@ export default async function PreviewSlugPage({
   });
 
   return (
-    <div className="relative min-h-screen overflow-hidden flex items-center justify-center py-24 px-4">
+    <div className="relative min-h-screen overflow-hidden flex items-center justify-center py-12 px-4">
       <StarsBackground className="z-0" />
       <ShootingStars className="z-0" />
       <div className="relative z-10 w-full flex justify-center">

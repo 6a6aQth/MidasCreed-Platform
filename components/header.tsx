@@ -74,8 +74,12 @@ export function Header() {
   const [lastScrollY, setLastScrollY] = useState(0)
   const pathname = usePathname()
 
-  // Hide header on dashboard and login routes
-  if (pathname.startsWith("/dashboard") || pathname.startsWith("/login")) {
+  // Hide header on dashboard, login, and preview gate routes
+  if (
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/preview")
+  ) {
     return null;
   }
 
